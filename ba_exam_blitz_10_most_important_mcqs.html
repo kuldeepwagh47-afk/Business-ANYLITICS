@@ -1,0 +1,207 @@
+<!-- ... existing code ... -->
+        <span class="text-xs font-medium text-slate-400">
+          Shortcuts: <kbd class="rounded bg-slate-800 px-1.5 py-0.5 text-slate-200">1–4</kbd> or <kbd class="rounded bg-slate-800 px-1.5 py-0.5 text-slate-200">A–D</kbd> Answer • <kbd class="rounded bg-slate-800 px-1.5 py-0.5 text-slate-200">Enter</kbd> Next
+        </span>
+      </div>
+<!-- ... existing code ... -->
+    const DEFAULT_MCQS = [
+      // Answer distribution across defaults: 3 A's (idx 0), 2 B's (idx 1), 3 C's (idx 2), 2 D's (idx 3)
+      {
+        topic: 'Marketing Analytics / STP',
+        question: 'Which combination shifts e-commerce from mass ads to personalized campaigns?',
+        options: [
+          'STP + Predictive Analytics',
+          'Batch Printing + Manual Ledgers',
+          'Static Billboards + Guesswork',
+          'FIFO Accounting + ERP Backups'
+        ],
+        answer: 0, // A
+        takeaway: 'STP defines who to target; predictive analytics forecasts churn, affinity, and dynamic offers.'
+      },
+      {
+        topic: 'Predictive Analytics',
+        question: 'Predicting which customers are about to stop buying so retention offers can be triggered is called:',
+        options: [
+          'Variance Reconciliation',
+          'Descriptive Archiving',
+          'Churn Prediction',
+          'Trial Balance Auditing'
+        ],
+        answer: 2, // C
+        takeaway: 'Churn modeling spots high-risk customers early, lowering Customer Acquisition Cost (CAC).'
+      },
+      {
+        topic: 'Financial Analytics',
+        question: 'Projected financial statements built using sales growth assumptions & historical ratios are:',
+        options: [
+          'Audit Trails',
+          'Pro-forma Statements',
+          'Petty Cash Vouchers',
+          'Bank Reconciliation Sheets'
+        ],
+        answer: 1, // B
+        takeaway: 'Pro-forma Income, Balance Sheet, and Cash Flow statements estimate future capital needs.'
+      },
+      {
+        topic: 'HR Analytics',
+        question: 'Which recruitment metric measures how many days it takes to fill an open position?',
+        options: [
+          'Employee Net Promoter Score',
+          'Depreciation Rate',
+          'Span of Control',
+          'Time-to-Hire'
+        ],
+        answer: 3, // D
+        takeaway: 'HR Analytics tracks Time-to-Hire, Cost-per-Hire, Quality-of-Hire, and Attrition Modeling.'
+      },
+      {
+        topic: 'Operational Analytics',
+        question: 'Which Six Sigma framework uses data to reduce defects and process variability?',
+        options: [
+          'DMAIC (Define, Measure, Analyze, Improve, Control)',
+          'PESTLE Scanning',
+          'CAPM Valuation',
+          'SWOT Brainstorming'
+        ],
+        answer: 0, // A
+        takeaway: 'Lean eliminates waste while Six Sigma DMAIC cuts defects and cycle-time variability.'
+      },
+      {
+        topic: 'Healthcare Analytics',
+        question: 'What helps hospitals like PH Health Care Pune reduce ER wait times and staff burnout?',
+        options: [
+          'Paper-only shift rosters',
+          'Disabling triage alerts',
+          'Predictive admission forecasting & queue dashboards',
+          'Delaying discharge summaries'
+        ],
+        answer: 2, // C
+        takeaway: 'Forecasting surges + automated shift scheduling balances bed occupancy and staff load.'
+      },
+      {
+        topic: 'Agri-Business Analytics',
+        question: 'Weather-integrated yield forecasting & cold-chain scheduling primarily solve:',
+        options: [
+          'Software licensing audits',
+          'Credit card chargebacks',
+          'Stock buyback timing',
+          'Peak-harvest spoilage & waste'
+        ],
+        answer: 3, // D
+        takeaway: 'Aligning harvest timing with weather and cold-chain capacity protects perishable margins.'
+      },
+      {
+        topic: 'Big Data 5 V’s',
+        question: 'Which “V” measures trustworthiness, accuracy, and data quality?',
+        options: [
+          'Volume',
+          'Velocity',
+          'Veracity',
+          'Variety'
+        ],
+        answer: 2, // C
+        takeaway: 'Veracity guards against “garbage in, garbage out” before models run.'
+      },
+      {
+        topic: 'Data Visualization',
+        question: 'Which pair represents leading BI tools for interactive dashboards & executive visual analytics?',
+        options: [
+          'Microsoft Power BI & Tableau',
+          'Notepad & Paint',
+          'WinRAR & VLC',
+          'BIOS & Disk Utility'
+        ],
+        answer: 0, // A
+        takeaway: 'Power BI and Tableau turn complex tables into interactive KPIs, heatmaps, and stories.'
+      },
+      {
+        topic: 'Secondary Data & Hypothesis Testing',
+        question: 'In hypothesis testing, sample data is evaluated to decide whether to reject the:',
+        options: [
+          'Backup Server',
+          'Null Hypothesis (H₀)',
+          'Firewall Rule',
+          'Data Warehouse Schema'
+        ],
+        answer: 1, // B
+        takeaway: 'Hypothesis testing compares H₀ vs. H₁ to verify if findings are statistically significant.'
+      }
+    ];
+<!-- ... existing code ... -->
+    let questions = loadQuestions();
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let answered = false;
+    let soundEnabled = true;
+    let userAnswers = [];
+
+    // Fisher–Yates option shuffle keeping correct answer text mapped accurately
+    function prepareShuffledRun() {
+      activeQuestions = questions.map((q) => {
+        const correctText = q.options[q.answer];
+        const shuffledOptions = [...q.options];
+        for (let i = shuffledOptions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
+        }
+        return {
+          ...q,
+          options: shuffledOptions,
+          answer: shuffledOptions.indexOf(correctText)
+        };
+      });
+    }
+<!-- ... existing code ... -->
+    function renderQuestion() {
+      const stage = document.getElementById('quiz-stage');
+      const results = document.getElementById('results-screen');
+      results.classList.add('hidden');
+      stage.classList.remove('hidden');
+      stage.classList.remove('animate-glow-green', 'animate-shake');
+
+      answered = false;
+      const q = activeQuestions[currentIndex];
+      const letters = ['A', 'B', 'C', 'D'];
+<!-- ... existing code ... -->
+    function handleAnswer(selectedIdx) {
+      if (answered) return;
+      answered = true;
+
+      const q = activeQuestions[currentIndex];
+      const isCorrect = selectedIdx === q.answer;
+<!-- ... existing code ... -->
+    function resetQuiz() {
+      currentIndex = 0;
+      score = 0;
+      streak = 0;
+      bestStreak = 0;
+      userAnswers = [];
+      prepareShuffledRun();
+      renderQuestion();
+    }
+<!-- ... existing code ... -->
+    // Keyboard shortcuts: 1-4 or A-D to answer, Enter for next
+    window.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('hidden')) return;
+      if (document.getElementById('results-screen').classList.contains('hidden')) {
+        const key = e.key.toLowerCase();
+        const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+        if (!answered && Object.prototype.hasOwnProperty.call(keyMap, key)) {
+          const idx = keyMap[key];
+          if (idx < activeQuestions[currentIndex].options.length) {
+            handleAnswer(idx);
+          }
+        } else if (answered && e.key === 'Enter') {
+          document.getElementById('next-btn').click();
+        }
+      }
+    });
+
+    // Boot
+    resetQuiz();
+  </script>
+</body>
+</html>
